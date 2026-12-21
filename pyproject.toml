@@ -1,0 +1,19 @@
+[project]
+name = "stylometry"
+version = "0.1.0"
+description = "PCA-based stylometry: feature extraction and 3D PCA visualization"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "plotly>=7.2.0",
+    "pyarrow>=27.0.0",
+    "scikit-learn>=1.10.0",
+    "spacy>=3.8.21",
+    "textstat>=0.7.13",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
