@@ -4,8 +4,9 @@ Open-set, unsupervised stylometry with PCA. The pipeline extracts stylistic
 features from a folder of texts, projects them with PCA, and writes static
 files that a 3D web viewer can render.
 
-Status: feature extractor built (`src/stylometry/extract.py`). Projection and the
-viewer are next. See `docs/features.md` for every feature and how it was checked.
+Status: feature extractor (`src/stylometry/extract.py`) and projection
+(`src/stylometry/project.py`) built. The viewer reads a scene file; the Federalist
+scene is `web/fixtures/federalist-scene.json`, opened with `?scene=federalist-scene.json`. See `docs/features.md` for every feature and how it was checked.
 
 ## Setup
 
@@ -30,11 +31,22 @@ Writes `features.parquet` (one row per document) and `features.meta.json`
 labels after extraction, `--config` for a TOML file of settings, and
 `--reuse-meta` to project a new corpus onto an earlier run's vocabularies.
 
+## Project
+
+```bash
+uv run python -m stylometry.project out/federalist --out web/fixtures/federalist-scene.json
+```
+
+Standardises the features, balances feature groups, runs PCA on the features only,
+and writes `scene.json` (schema `scene/v1`) for the viewer. Labels are read after
+the fit and only set colours.
+
 ## Layout
 
 - `src/stylometry/`: Python package. `extract.py` is the extraction CLI; `features/` holds one module per feature group
 - `corpora/federalist/`: 85-essay Federalist Papers test corpus (see its README)
 - `scripts/build_federalist.py`: rebuilds the corpus from its Gutenberg source
+- `src/stylometry/project.py`: PCA projection CLI, writes the viewer's scene file
 - `tests/`: unit tests (`uv run python -m unittest discover -s tests -v`)
 - `docs/related-work.md`: literature and tool picks
 - `docs/architecture.md`: repo layout, stack and data contracts
