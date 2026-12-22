@@ -1,0 +1,86 @@
+doc_id,essay,title,author,byline,venue,date,n_words
+federalist_01,1,General Introduction,Hamilton,Hamilton,Independent Journal,,1592
+federalist_02,2,Concerning Dangers from Foreign Force and Influence,Jay,Jay,Independent Journal,,1671
+federalist_03,3,The Same Subject Continued (Concerning Dangers From Foreign Force and Influence),Jay,Jay,Independent Journal,,1447
+federalist_04,4,The Same Subject Continued (Concerning Dangers From Foreign Force and Influence),Jay,Jay,Independent Journal,,1635
+federalist_05,5,The Same Subject Continued (Concerning Dangers From Foreign Force and Influence),Jay,Jay,Independent Journal,,1346
+federalist_06,6,Concerning Dangers from Dissensions Between the States,Hamilton,Hamilton,Independent Journal,,2139
+federalist_07,7,The Same Subject Continued (Concerning Dangers from Dissensions Between the States),Hamilton,Hamilton,Independent Journal,,2259
+federalist_08,8,The Consequences of Hostilities Between the States,Hamilton,Hamilton,New York Packet,1787-11-20,1995
+federalist_09,9,The Union as a Safeguard Against Domestic Faction and Insurrection,Hamilton,Hamilton,Independent Journal,,1983
+federalist_10,10,The Same Subject Continued (The Union as a Safeguard Against Domestic Faction and Insurrection),Madison,Madison,New York Packet,1787-11-23,3003
+federalist_11,11,The Utility of the Union in Respect to Commercial Relations and a Navy,Hamilton,Hamilton,Independent Journal,,2497
+federalist_12,12,The Utility of the Union In Respect to Revenue,Hamilton,Hamilton,New York Packet,1787-11-27,2150
+federalist_13,13,Advantage of the Union in Respect to Economy in Government,Hamilton,Hamilton,Independent Journal,,966
+federalist_14,14,Objections to the Proposed Constitution From Extent of Territory Answered,Madison,Madison,New York Packet,1787-11-30,2145
+federalist_15,15,The Insufficiency of the Present Confederation to Preserve the Union,Hamilton,Hamilton,Independent Journal,,3082
+federalist_16,16,The Same Subject Continued (The Insufficiency of the Present Confederation to Preserve the Union),Hamilton,Hamilton,New York Packet,1787-12-04,2041
+federalist_17,17,The Same Subject Continued (The Insufficiency of the Present Confederation to Preserve the Union),Hamilton,Hamilton,Independent Journal,,1571
+federalist_18,18,The Same Subject Continued (The Insufficiency of the Present Confederation to Preserve the Union),Madison,Hamilton and Madison,Independent Journal,,2094
+federalist_19,19,The Same Subject Continued (The Insufficiency of the Present Confederation to Preserve the Union),Madison,Hamilton and Madison,Independent Journal,,2029
+federalist_20,20,The Same Subject Continued (The Insufficiency of the Present Confederation to Preserve the Union),Madison,Hamilton and Madison,New York Packet,1787-12-11,1522
+federalist_21,21,Other Defects of the Present Confederation,Hamilton,Hamilton,Independent Journal,,2000
+federalist_22,22,The Same Subject Continued (Other Defects of the Present Confederation),Hamilton,Hamilton,New York Packet,1787-12-14,3481
+federalist_23,23,The Necessity of a Government as Energetic as the One Proposed to the Preservation of the Union,Hamilton,Hamilton,New York Packet,1787-12-18,1804
+federalist_24,24,The Powers Necessary to the Common Defense Further Considered,Hamilton,Hamilton,Independent Journal,,1826
+federalist_25,25,The Same Subject Continued (The Powers Necessary to the Common Defense Further Considered),Hamilton,Hamilton,New York Packet,1787-12-21,1990
+federalist_26,26,The Idea of Restraining the Legislative Authority in Regard to the Common Defense Considered,Hamilton,Hamilton,Independent Journal,,2387
+federalist_27,27,The Same Subject Continued (The Idea of Restraining the Legislative Authority in Regard to the Common Defense Considered),Hamilton,Hamilton,New York Packet,1787-12-25,1425
+federalist_28,28,The Same Subject Continued (The Idea of Restraining the Legislative Authority in Regard to the Common Defense Considered),Hamilton,Hamilton,Independent Journal,,1597
+federalist_29,29,Concerning the Militia,Hamilton,Hamilton,Daily Advertiser,1788-01-10,2238
+federalist_30,30,Concerning the General Power of Taxation,Hamilton,Hamilton,New York Packet,1787-12-28,1971
+federalist_31,31,The Same Subject Continued (Concerning the General Power of Taxation),Hamilton,Hamilton,New York Packet,1788-01-01,1737
+federalist_32,32,The Same Subject Continued (Concerning the General Power of Taxation),Hamilton,Hamilton,Daily Advertiser,1788-01-03,1491
+federalist_33,33,The Same Subject Continued (Concerning the General Power of Taxation),Hamilton,Hamilton,Daily Advertiser,1788-01-03,1693
+federalist_34,34,The Same Subject Continued (Concerning the General Power of Taxation),Hamilton,Hamilton,New York Packet,1788-01-04,2218
+federalist_35,35,The Same Subject Continued (Concerning the General Power of Taxation),Hamilton,Hamilton,Independent Journal,,2257
+federalist_36,36,The Same Subject Continued (Concerning the General Power of Taxation),Hamilton,Hamilton,New York Packet,1788-01-08,2736
+federalist_37,37,Concerning the Difficulties of the Convention in Devising a Proper Form of Government,Madison,Madison,Daily Advertiser,1788-01-11,2719
+federalist_38,38,"The Same Subject Continued, and the Incoherence of the Objections to the New Plan Exposed",Madison,Madison,New York Packet,1788-01-15,3324
+federalist_39,39,The Conformity of the Plan to Republican Principles,Madison,Madison,Independent Journal,,2613
+federalist_40,40,The Powers of the Convention to Form a Mixed Government Examined and Sustained,Madison,Madison,New York Packet,1788-01-18,3022
+federalist_41,41,General View of the Powers Conferred by The Constitution,Madison,Madison,Independent Journal,,3558
+federalist_42,42,The Powers Conferred by the Constitution Further Considered,Madison,Madison,New York Packet,1788-01-22,2785
+federalist_43,43,The Same Subject Continued (The Powers Conferred by the Constitution Further Considered),Madison,Madison,Independent Journal,,3443
+federalist_44,44,Restrictions on the Authority of the Several States,Madison,Madison,New York Packet,1788-01-25,2904
+federalist_45,45,The Alleged Danger From the Powers of the Union to the State Governments Considered,Madison,Madison,Independent Journal,,2125
+federalist_46,46,The Influence of the State and Federal Governments Compared,Madison,Madison,New York Packet,1788-01-29,2619
+federalist_47,47,The Particular Structure of the New Government and the Distribution of Power Among Its Different Parts,Madison,Madison,New York Packet,1788-02-01,2749
+federalist_48,48,These Departments Should Not Be So Far Separated as to Have No Constitutional Control Over Each Other,Madison,Madison,New York Packet,1788-02-01,1867
+federalist_49,49,Method of Guarding Against the Encroachments of Any One Department of Government by Appealing to the People Through a Convention,Disputed,Hamilton or Madison,New York Packet,1788-02-05,1653
+federalist_50,50,Periodical Appeals to the People Considered,Disputed,Hamilton or Madison,New York Packet,1788-02-05,1111
+federalist_51,51,The Structure of the Government Must Furnish the Proper Checks and Balances Between the Different Departments,Disputed,Hamilton or Madison,New York Packet,1788-02-08,1920
+federalist_52,52,The House of Representatives,Disputed,Hamilton or Madison,New York Packet,1788-02-08,1851
+federalist_53,53,The Same Subject Continued (The House of Representatives),Disputed,Hamilton or Madison,New York Packet,1788-02-12,2171
+federalist_54,54,The Apportionment of Members Among the States,Disputed,Hamilton or Madison,New York Packet,1788-02-12,2004
+federalist_55,55,The Total Number of the House of Representatives,Disputed,Hamilton or Madison,New York Packet,1788-02-15,2043
+federalist_56,56,The Same Subject Continued (The Total Number of the House of Representatives),Disputed,Hamilton or Madison,New York Packet,1788-02-19,1569
+federalist_57,57,The Alleged Tendency of the New Plan to Elevate the Few at the Expense of the Many Considered in Connection with Representation,Disputed,Hamilton or Madison,New York Packet,1788-02-19,2212
+federalist_58,58,Objection That The Number of Members Will Not Be Augmented as the Progress of Population Demands Considered,Disputed,Madison,,,2092
+federalist_59,59,Concerning the Power of Congress to Regulate the Election of Members,Hamilton,Hamilton,New York Packet,1788-02-22,1908
+federalist_60,60,The Same Subject Continued (Concerning the Power of Congress to Regulate the Election of Members),Hamilton,Hamilton,New York Packet,1788-02-26,2242
+federalist_61,61,The Same Subject Continued (Concerning the Power of Congress to Regulate the Election of Members),Hamilton,Hamilton,New York Packet,1788-02-26,1524
+federalist_62,62,The Senate,Disputed,Hamilton or Madison,Independent Journal,,2390
+federalist_63,63,The Senate Continued,Disputed,Hamilton or Madison,Independent Journal,,3042
+federalist_64,64,The Powers of the Senate,Jay,Jay,New York Packet,1788-03-07,2314
+federalist_65,65,The Powers of the Senate Continued,Hamilton,Hamilton,New York Packet,1788-03-07,2023
+federalist_66,66,Objections to the Power of the Senate To Set as a Court for Impeachments Further Considered,Hamilton,Hamilton,New York Packet,1788-03-11,2229
+federalist_67,67,The Executive Department,Hamilton,Hamilton,New York Packet,1788-03-11,1645
+federalist_68,68,The Mode of Electing the President,Hamilton,Hamilton,New York Packet,1788-03-14,1505
+federalist_69,69,The Real Character of the Executive,Hamilton,Hamilton,New York Packet,1788-03-14,2748
+federalist_70,70,The Executive Department Further Considered,Hamilton,Hamilton,New York Packet,1788-03-18,3069
+federalist_71,71,The Duration in Office of the Executive,Hamilton,Hamilton,New York Packet,1788-03-18,1710
+federalist_72,72,"The Same Subject Continued, and Re-Eligibility of the Executive Considered",Hamilton,Hamilton,New York Packet,1788-03-21,2043
+federalist_73,73,"The Provision For The Support of the Executive, and the Veto Power",Hamilton,Hamilton,New York Packet,1788-03-21,2352
+federalist_74,74,"The Command of the Military and Naval Forces, and the Pardoning Power of the Executive",Hamilton,Hamilton,New York Packet,1788-03-25,1004
+federalist_75,75,The Treaty-Making Power of the Executive,Hamilton,Hamilton,Independent Journal,,1947
+federalist_76,76,The Appointing Power of the Executive,Hamilton,Hamilton,New York Packet,1788-04-01,2305
+federalist_77,77,The Appointing Power Continued and Other Powers of the Executive Considered,Hamilton,Hamilton,New York Packet,1788-04-04,1978
+federalist_78,78,The Judiciary Department,Hamilton,Hamilton,"McLEAN’S Edition, New York",,3020
+federalist_79,79,The Judiciary Continued,Hamilton,Hamilton,"MCLEAN’s Edition, New York",,1028
+federalist_80,80,The Powers of the Judiciary,Hamilton,Hamilton,"McLEAN’s Edition, New York",,2459
+federalist_81,81,"The Judiciary Continued, and the Distribution of the Judicial Authority",Hamilton,Hamilton,"McLEAN’s Edition, New York",,3790
+federalist_82,82,The Judiciary Continued,Hamilton,Hamilton,"McLEAN’s Edition, New York",,1541
+federalist_83,83,The Judiciary Continued in Relation to Trial by Jury,Hamilton,Hamilton,"MCLEAN’s Edition, New York",,5714
+federalist_84,84,Certain General and Miscellaneous Objections to the Constitution Considered and Answered,Hamilton,Hamilton,"McLEAN’s Edition, New York",,3934
+federalist_85,85,Concluding Remarks,Hamilton,Hamilton,"MCLEAN’s Edition, New York",,2666
