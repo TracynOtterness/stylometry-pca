@@ -16,3 +16,9 @@ dist/
 # Generated outputs (features, scenes) are rebuilt by the pipeline
 *.parquet
 features.meta.json
+
+# Viewer build and test output
+web/node_modules/
+web/dist/
+web/test-results/
+web/playwright-report/

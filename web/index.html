@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>stylometry PCA viewer</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #0d1117; color: #e6edf3; font: 14px system-ui, sans-serif; }
+      #app { display: grid; grid-template-columns: 1fr 300px; height: 100%; }
+      #stage { position: relative; min-width: 0; }
+      #stage canvas { display: block; width: 100%; height: 100%; }
+      #side { border-left: 1px solid #30363d; padding: 16px; overflow-y: auto; }
+      #side h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: #8b949e; margin: 18px 0 8px; }
+      #side h2:first-child { margin-top: 0; }
+      .row { display: flex; gap: 6px; align-items: center; margin: 4px 0; }
+      .swatch { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+      button, select { background: #21262d; color: #e6edf3; border: 1px solid #30363d; border-radius: 6px; padding: 4px 8px; }
+      button[aria-pressed="true"] { border-color: #58a6ff; }
+      .loading-pos { color: #3fb950; }
+      .loading-neg { color: #f85149; }
+      #hint { position: absolute; left: 12px; bottom: 10px; color: #8b949e; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div id="stage" data-testid="stage">
+        <div id="hint">Drag to rotate · Right-drag to pan · Scroll to zoom · Double-click to reset</div>
+      </div>
+      <aside id="side">
+        <h2>Colour by</h2>
+        <select id="color-field" data-testid="color-field">
+          <option value="label">Label</option>
+          <option value="none">None</option>
+        </select>
+        <div id="legend" data-testid="legend"></div>
+
+        <h2>Principal components</h2>
+        <div id="pc-buttons" class="row" data-testid="pc-buttons"></div>
+        <div id="breakdown" data-testid="breakdown"></div>
+
+        <h2>Selected point</h2>
+        <div id="inspect" data-testid="inspect">Click a point.</div>
+      </aside>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
