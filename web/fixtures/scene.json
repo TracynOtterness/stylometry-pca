@@ -1,0 +1,44 @@
+{
+  "schema": "scene/v1",
+  "settings": { "chunk_words": 5000, "scaling": "standardize", "features": ["fw", "punct"] },
+  "colour_map": { "alpha": "#e4572e", "beta": "#17bebb", "gamma": "#ffc914" },
+  "pcs": [
+    {
+      "name": "PC1",
+      "explained_variance": 0.46,
+      "top_loadings": [
+        { "feature": "fw:the", "loading": 0.42 },
+        { "feature": "fw:of", "loading": 0.31 },
+        { "feature": "punct:;", "loading": -0.28 },
+        { "feature": "fw:and", "loading": -0.22 },
+        { "feature": "punct:!", "loading": -0.19 }
+      ]
+    },
+    {
+      "name": "PC2",
+      "explained_variance": 0.23,
+      "top_loadings": [
+        { "feature": "punct:,", "loading": 0.37 },
+        { "feature": "fw:which", "loading": -0.33 },
+        { "feature": "fw:it", "loading": 0.24 }
+      ]
+    },
+    {
+      "name": "PC3",
+      "explained_variance": 0.11,
+      "top_loadings": [
+        { "feature": "fw:I", "loading": 0.41 },
+        { "feature": "punct:—", "loading": -0.30 }
+      ]
+    }
+  ],
+  "docs": [
+    { "id": "a-01", "label": "alpha", "pc": [-1.8, 0.6, 0.2] },
+    { "id": "a-02", "label": "alpha", "pc": [-1.2, -0.4, 0.5] },
+    { "id": "a-03", "label": "alpha", "pc": [-2.1, 0.1, -0.3] },
+    { "id": "b-01", "label": "beta", "pc": [0.9, 1.4, -0.8] },
+    { "id": "b-02", "label": "beta", "pc": [1.6, 0.9, -0.2] },
+    { "id": "g-01", "label": "gamma", "pc": [0.2, -1.7, 1.1] },
+    { "id": "u-01", "label": null, "pc": [0.4, -0.2, 0.0] }
+  ]
+}
