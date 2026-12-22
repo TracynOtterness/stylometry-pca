@@ -4,7 +4,8 @@ Open-set, unsupervised stylometry with PCA. The pipeline extracts stylistic
 features from a folder of texts, projects them with PCA, and writes static
 files that a 3D web viewer can render.
 
-Status: package skeleton only. No feature code yet.
+Status: feature extractor built (`src/stylometry/extract.py`). Projection and the
+viewer are next. See `docs/features.md` for every feature and how it was checked.
 
 ## Setup
 
@@ -15,19 +16,26 @@ uv sync
 uv run python -c "import stylometry; print(stylometry.__version__)"
 ```
 
-The spaCy English model is not a declared dependency yet. Install it when
-the extractor needs it:
+The spaCy English model (`en_core_web_sm`) is a declared dependency and installs
+with `uv sync`.
+
+## Extract features
 
 ```bash
-uv run python -m spacy download en_core_web_sm
+uv run python -m stylometry.extract corpora/federalist/essays --out out/federalist --drop-first-block
 ```
+
+Writes `features.parquet` (one row per document) and `features.meta.json`
+(settings, feature list, learned vocabularies, warnings). Add `--labels` to attach
+labels after extraction, `--config` for a TOML file of settings, and
+`--reuse-meta` to project a new corpus onto an earlier run's vocabularies.
 
 ## Layout
 
-- `src/stylometry/`: Python package (extraction and projection CLIs, to come)
+- `src/stylometry/`: Python package. `extract.py` is the extraction CLI; `features/` holds one module per feature group
 - `corpora/federalist/`: 85-essay Federalist Papers test corpus (see its README)
 - `scripts/build_federalist.py`: rebuilds the corpus from its Gutenberg source
-- `tests/`: unit tests (`python3 -m unittest discover -s tests -v`)
+- `tests/`: unit tests (`uv run python -m unittest discover -s tests -v`)
 - `docs/related-work.md`: literature and tool picks
 - `docs/architecture.md`: repo layout, stack and data contracts
 

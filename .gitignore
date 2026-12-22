@@ -30,3 +30,6 @@ web/playwright-report/
 .env
 .env.*
 !.env.example
+
+# Parse cache written by stylometry.extract
+.cache/
