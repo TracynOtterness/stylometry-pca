@@ -25,6 +25,9 @@ uv run python -m spacy download en_core_web_sm
 ## Layout
 
 - `src/stylometry/`: Python package (extraction and projection CLIs, to come)
+- `corpora/federalist/`: 85-essay Federalist Papers test corpus (see its README)
+- `scripts/build_federalist.py`: rebuilds the corpus from its Gutenberg source
+- `tests/`: unit tests (`python3 -m unittest discover -s tests -v`)
 - `docs/related-work.md`: literature and tool picks
 - `docs/architecture.md`: repo layout, stack and data contracts
 
