@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "@playwright/test";
 
 export default defineConfig({
@@ -10,7 +11,7 @@ export default defineConfig({
   },
   webServer: {
     command: "npx vite --port 5173 --strictPort",
-    cwd: new URL(".", import.meta.url).pathname,
+    cwd: fileURLToPath(new URL(".", import.meta.url)),
     url: "http://localhost:5173",
     reuseExistingServer: !process.env.CI,
   },
