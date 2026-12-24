@@ -41,6 +41,34 @@ Standardises the features, balances feature groups, runs PCA on the features onl
 and writes `scene.json` (schema `scene/v1`) for the viewer. Labels are read after
 the fit and only set colours.
 
+## Use it on your own texts
+
+The GitHub Pages demo shows the Federalist scene only. To run the method on your
+own documents, work from a clone:
+
+1. Clone the repo and run the Setup steps above (`uv sync`).
+2. Put one plain-text file per document in a folder, for example `my-texts/`.
+   Optional: a CSV with `doc_id,label` columns to colour points afterwards.
+3. Extract features and project them:
+
+   ```bash
+   uv run python -m stylometry.extract my-texts --out out/mine
+   uv run python -m stylometry.project out/mine --out web/fixtures/mine-scene.json
+   ```
+
+   Run `uv run python -m stylometry.extract --help` for the other options
+   (`--labels`, `--config`).
+4. Start the viewer from `web/` and open the scene:
+
+   ```bash
+   cd web && npm ci && npx vite
+   ```
+
+   Then open `http://localhost:5173/?scene=mine-scene.json`.
+
+The viewer only reads files from `web/fixtures/`, so the scene has to be written
+there. Generated outputs (`*.parquet`, `features.meta.json`) are not committed.
+
 ## Layout
 
 - `src/stylometry/`: Python package. `extract.py` is the extraction CLI; `features/` holds one module per feature group
