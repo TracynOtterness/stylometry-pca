@@ -3,7 +3,7 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 
 interface Loading { feature: string; loading: number }
 interface Pc { name: string; explained_variance: number; top_loadings: Loading[] }
-interface Doc { id: string; label: string | null; pc: [number, number, number] }
+interface Doc { id: string; label: string | null; pc: number[] }
 interface Scene { colour_map: Record<string, string>; pcs: Pc[]; docs: Doc[] }
 
 const NEUTRAL = "#8b949e";
@@ -158,9 +158,16 @@ function animate(): void {
   renderer.render(scene, camera);
 }
 
+// ?scene=<name>.json picks another scene from the public folder; the default is the test fixture.
+function sceneUrl(): string {
+  const name = new URLSearchParams(window.location.search).get("scene") ?? "scene.json";
+  if (!/^[A-Za-z0-9_-]+\.json$/.test(name)) throw new Error(`bad scene name: ${name}`);
+  return `./${name}`;
+}
+
 async function main(): Promise<void> {
   resize();
-  data = (await (await fetch("./scene.json")).json()) as Scene;
+  data = (await (await fetch(sceneUrl())).json()) as Scene;
   buildPoints();
   buildPcButtons();
   renderBreakdown();
