@@ -41,6 +41,19 @@ Standardises the features, balances feature groups, runs PCA on the features onl
 and writes `scene.json` (schema `scene/v1`) for the viewer. Labels are read after
 the fit and only set colours.
 
+## Viewer: your own texts
+
+The viewer has an "Use your own texts" button. It takes a folder of `.txt` files
+(UTF-8, at least 100 words each, at least 4 files), checks every file, and
+computes the scene in the browser. Nothing is uploaded. Subfolder names become
+labels, used only to colour points after the fit.
+
+The browser computes a subset of the Python features: character bigrams and
+trigrams, punctuation, function words from the public list, and word and
+sentence length. It has no tagger, so POS, syntax and readability features are
+missing and the numbers will not match a Python run on the same texts. The
+scene records this in `settings.features_not_computed_in_browser`.
+
 ## Layout
 
 - `src/stylometry/`: Python package. `extract.py` is the extraction CLI; `features/` holds one module per feature group
