@@ -13,6 +13,7 @@ const breakdown = document.getElementById("breakdown") as HTMLDivElement;
 const pcButtons = document.getElementById("pc-buttons") as HTMLDivElement;
 const legend = document.getElementById("legend") as HTMLDivElement;
 const colorField = document.getElementById("color-field") as HTMLSelectElement;
+const sceneField = document.getElementById("scene-field") as HTMLSelectElement;
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(window.devicePixelRatio);
@@ -107,11 +108,20 @@ function buildPcButtons(): void {
   });
 }
 
+const pointGeo = new THREE.SphereGeometry(0.12, 24, 16);
+
+function clearPoints(): void {
+  for (const { mesh } of meshes) {
+    scene.remove(mesh);
+    (mesh.material as THREE.Material).dispose();
+  }
+  meshes.length = 0;
+}
+
 function buildPoints(): void {
-  const geo = new THREE.SphereGeometry(0.12, 24, 16);
   for (const doc of data.docs) {
     const mat = new THREE.MeshStandardMaterial({ color: colourFor(doc) });
-    const mesh = new THREE.Mesh(geo, mat);
+    const mesh = new THREE.Mesh(pointGeo, mat);
     mesh.position.set(doc.pc[0], doc.pc[1], doc.pc[2]);
     mesh.userData.doc = doc;
     mesh.name = `point-${doc.id}`;
@@ -158,20 +168,55 @@ function animate(): void {
   renderer.render(scene, camera);
 }
 
-// ?scene=<name>.json picks another scene from the public folder; the default is the test fixture.
-function sceneUrl(): string {
+// ?scene=<name>.json opens that scene; the default is the test fixture.
+function sceneName(): string {
   const name = new URLSearchParams(window.location.search).get("scene") ?? "scene.json";
   if (!/^[A-Za-z0-9_-]+\.json$/.test(name)) throw new Error(`bad scene name: ${name}`);
-  return `./${name}`;
+  return name;
 }
 
-async function main(): Promise<void> {
-  resize();
-  data = (await (await fetch(sceneUrl())).json()) as Scene;
+// Scenes the picker offers: the server lists the scene files in web/fixtures/ (see scenes.json in vite.config.ts).
+async function sceneNames(current: string): Promise<string[]> {
+  let names: string[] = [];
+  try {
+    names = (await (await fetch("./scenes.json")).json()) as string[];
+  } catch {
+    // No list available: the picker still shows the scene that was asked for.
+  }
+  if (!names.includes(current)) names.push(current);
+  return names;
+}
+
+let loadToken = 0;
+
+async function loadScene(name: string): Promise<void> {
+  const token = ++loadToken;
+  const loaded = (await (await fetch(`./${name}`)).json()) as Scene;
+  if (token !== loadToken) return; // a newer pick finished first
+  data = loaded;
+  selectedPc = 0;
+  clearPoints();
+  pcButtons.innerHTML = "";
+  inspect.innerHTML = "Click a point.";
   buildPoints();
   buildPcButtons();
   renderBreakdown();
   renderLegend();
+  sceneField.value = name;
+  history.replaceState(null, "", `?scene=${encodeURIComponent(name)}`);
+}
+
+async function main(): Promise<void> {
+  resize();
+  const current = sceneName();
+  for (const name of await sceneNames(current)) {
+    const option = document.createElement("option");
+    option.value = name;
+    option.textContent = name;
+    sceneField.appendChild(option);
+  }
+  sceneField.addEventListener("change", () => void loadScene(sceneField.value));
+  await loadScene(current);
   animate();
   document.body.dataset.ready = "true";
 }
