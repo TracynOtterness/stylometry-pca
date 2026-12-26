@@ -13,12 +13,14 @@
       #side h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: #8b949e; margin: 18px 0 8px; }
       #side h2:first-child { margin-top: 0; }
       .row { display: flex; gap: 6px; align-items: center; margin: 4px 0; }
+      #pc-buttons { flex-wrap: wrap; }
       .swatch { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
       button, select { background: #21262d; color: #e6edf3; border: 1px solid #30363d; border-radius: 6px; padding: 4px 8px; }
       button[aria-pressed="true"] { border-color: #58a6ff; }
       .loading-pos { color: #3fb950; }
       .loading-neg { color: #f85149; }
       #hint { position: absolute; left: 12px; bottom: 10px; color: #8b949e; font-size: 12px; }
+      .scene-note { margin: 6px 0 0; color: #8b949e; font-size: 12px; line-height: 1.5; }
       .demo-note { margin-top: 24px; padding-top: 12px; border-top: 1px solid #30363d; color: #8b949e; font-size: 12px; line-height: 1.5; }
     </style>
   </head>
@@ -28,6 +30,12 @@
         <div id="hint">Drag to rotate · Right-drag to pan · Scroll to zoom · Double-click to reset</div>
       </div>
       <aside id="side">
+        <h2>Scene</h2>
+        <select id="scene-field" data-testid="scene-field" aria-label="Scene"></select>
+        <p class="scene-note" data-testid="scene-note">
+          Scenes are the <code>.json</code> files in <code>web/fixtures/</code>.
+        </p>
+
         <h2>Colour by</h2>
         <select id="color-field" data-testid="color-field">
           <option value="label">Label</option>

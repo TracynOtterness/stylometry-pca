@@ -58,16 +58,21 @@ own documents, work from a clone:
 
    Run `uv run python -m stylometry.extract --help` for the other options
    (`--labels`, `--config`).
-4. Start the viewer from `web/` and open the scene:
+4. Start the viewer from `web/` and open it:
 
    ```bash
    cd web && npm ci && npx vite
    ```
 
-   Then open `http://localhost:5173/?scene=mine-scene.json`.
+   Then open `http://localhost:5173/?scene=mine-scene.json`, or open
+   `http://localhost:5173/` and pick the scene from the **Scene** list in the side panel.
 
-The viewer only reads files from `web/fixtures/`, so the scene has to be written
-there. Generated outputs (`*.parquet`, `features.meta.json`) are not committed.
+**Where the viewer looks for scenes:** the viewer server reads only the `*.json`
+files in `web/fixtures/`. The Scene list shows exactly those files, so a scene
+has to be written there (step 3 does this) before it appears. Files elsewhere in
+the repo are not listed. The built site (`npm run build`) lists the scenes that
+were in `web/fixtures/` at build time. Generated outputs (`*.parquet`,
+`features.meta.json`) are not committed.
 
 ## Layout
 
