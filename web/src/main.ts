@@ -34,6 +34,19 @@ const grid = new THREE.GridHelper(6, 12, "#30363d", "#21262d");
 scene.add(grid);
 scene.add(new THREE.AmbientLight("#ffffff", 0.8));
 
+// Scale. Every axis gets the same factor and the origin stays at the centre, so shapes and
+// relative distances are true. Fit (default): the largest |PC| in the scene maps to FIT_HALF
+// world units. Fixed: 1 world unit = 1 PC unit in every scene, for comparing scenes.
+const FIT_HALF = 2.5;
+const AXIS_HALF = 3;
+const fixedScaleBox = document.getElementById("fixed-scale") as HTMLInputElement;
+const scaleNote = document.getElementById("scale-note") as HTMLParagraphElement;
+const axisLabels = document.getElementById("axis-labels") as HTMLDivElement;
+const axisGroup = new THREE.Group();
+scene.add(axisGroup);
+const axisLabelItems: { el: HTMLDivElement; pos: THREE.Vector3 }[] = [];
+let scaleFactor = 1;
+
 function resize(): void {
   const { clientWidth: w, clientHeight: h } = stage;
   renderer.setSize(w, h, false);
@@ -122,12 +135,100 @@ function buildPoints(): void {
   for (const doc of data.docs) {
     const mat = new THREE.MeshStandardMaterial({ color: colourFor(doc) });
     const mesh = new THREE.Mesh(pointGeo, mat);
-    mesh.position.set(doc.pc[0], doc.pc[1], doc.pc[2]);
     mesh.userData.doc = doc;
     mesh.name = `point-${doc.id}`;
     scene.add(mesh);
     meshes.push({ mesh, doc });
   }
+  positionPoints();
+}
+
+function positionPoints(): void {
+  for (const { mesh, doc } of meshes) {
+    mesh.position.set(doc.pc[0] * scaleFactor, doc.pc[1] * scaleFactor, doc.pc[2] * scaleFactor);
+  }
+}
+
+function computeScale(): number {
+  if (fixedScaleBox.checked) return 1;
+  let extent = 0;
+  for (const doc of data.docs) {
+    for (let k = 0; k < 3; k++) extent = Math.max(extent, Math.abs(doc.pc[k]));
+  }
+  return extent > 0 ? FIT_HALF / extent : 1;
+}
+
+// Nice tick step near raw: 1, 2 or 5 times a power of ten.
+function niceStep(raw: number): number {
+  const base = Math.pow(10, Math.floor(Math.log10(raw)));
+  for (const m of [1, 2, 5, 10]) if (m * base >= raw) return m * base;
+  return 10 * base;
+}
+
+function rebuildAxes(): void {
+  axisGroup.traverse((o) => {
+    if (o instanceof THREE.LineSegments) {
+      o.geometry.dispose();
+      (o.material as THREE.Material).dispose();
+    }
+  });
+  axisGroup.clear();
+  axisLabels.innerHTML = "";
+  axisLabelItems.length = 0;
+
+  const rawHalf = AXIS_HALF / scaleFactor;
+  const step = niceStep(rawHalf / 4);
+  const decimals = Math.max(0, -Math.floor(Math.log10(step)));
+  const units = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)];
+  // Tick marks stick out sideways from each axis, so they are visible from any view.
+  const marks = [new THREE.Vector3(0, 0.08, 0), new THREE.Vector3(0.08, 0, 0), new THREE.Vector3(0, 0.08, 0)];
+  const points: THREE.Vector3[] = [];
+
+  units.forEach((u, i) => {
+    points.push(u.clone().multiplyScalar(-AXIS_HALF), u.clone().multiplyScalar(AXIS_HALF));
+    const n = Math.floor(rawHalf / step);
+    for (let k = -n; k <= n; k++) {
+      const pos = u.clone().multiplyScalar(k * step * scaleFactor);
+      points.push(pos.clone(), pos.clone().add(marks[i]));
+      if (k !== 0) addAxisLabel((k * step).toFixed(decimals), pos, `tick-pc${i + 1}-${k}`, "tick");
+    }
+    addAxisLabel(`PC${i + 1}`, u.clone().multiplyScalar(AXIS_HALF + 0.3), `axis-pc${i + 1}`, "name");
+  });
+
+  const lines = new THREE.LineSegments(
+    new THREE.BufferGeometry().setFromPoints(points),
+    new THREE.LineBasicMaterial({ color: "#6e7681" }),
+  );
+  axisGroup.add(lines);
+}
+
+function addAxisLabel(text: string, pos: THREE.Vector3, testid: string, kind: "tick" | "name"): void {
+  const el = document.createElement("div");
+  el.className = `axis-label ${kind}`;
+  el.dataset.testid = testid;
+  el.textContent = text;
+  axisLabels.appendChild(el);
+  axisLabelItems.push({ el, pos: pos.clone() });
+}
+
+function updateAxisLabels(): void {
+  const w = stage.clientWidth;
+  const h = stage.clientHeight;
+  for (const { el, pos } of axisLabelItems) {
+    const v = pos.clone().project(camera);
+    el.style.transform = `translate(calc(-50% + ${((v.x + 1) / 2) * w}px), calc(-50% + ${((1 - v.y) / 2) * h}px))`;
+    el.style.display = v.z > 1 ? "none" : "block";
+  }
+}
+
+function refreshScale(): void {
+  scaleFactor = computeScale();
+  positionPoints();
+  rebuildAxes();
+  const rawHalf = AXIS_HALF / scaleFactor;
+  scaleNote.textContent = fixedScaleBox.checked
+    ? "Fixed: 1 unit = 1 PC unit in every scene. Points beyond the axes are outside the fixed range; zoom out to see them."
+    : `Fit: this scene's full spread fills the view. Axes run to ±${rawHalf.toFixed(2)} PC units on all three axes.`;
 }
 
 const raycaster = new THREE.Raycaster();
@@ -161,11 +262,13 @@ renderer.domElement.addEventListener("dblclick", () => {
 });
 
 colorField.addEventListener("change", recolour);
+fixedScaleBox.addEventListener("change", refreshScale);
 
 function animate(): void {
   requestAnimationFrame(animate);
   controls.update();
   renderer.render(scene, camera);
+  updateAxisLabels();
 }
 
 // ?scene=<name>.json opens that scene; the default is the test fixture.
@@ -199,6 +302,7 @@ async function loadScene(name: string): Promise<void> {
   pcButtons.innerHTML = "";
   inspect.innerHTML = "Click a point.";
   buildPoints();
+  refreshScale();
   buildPcButtons();
   renderBreakdown();
   renderLegend();
@@ -227,6 +331,7 @@ declare global {
 }
 window.__viewer = {
   cameraDistance: () => camera.position.distanceTo(controls.target),
+  viewScale: () => scaleFactor,
   pointColours: () => Object.fromEntries(meshes.map(({ mesh, doc }) => [doc.id, `#${(mesh.material as THREE.MeshStandardMaterial).color.getHexString()}`])),
   projectPoint: (id: string) => {
     const m = meshes.find((x) => x.doc.id === id);
