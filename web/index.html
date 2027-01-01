@@ -21,6 +21,9 @@
       .loading-neg { color: #f85149; }
       #hint { position: absolute; left: 12px; bottom: 10px; color: #8b949e; font-size: 12px; }
       .scene-note { margin: 6px 0 0; color: #8b949e; font-size: 12px; line-height: 1.5; }
+      #axis-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+      .axis-label { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 11px; color: #8b949e; }
+      .axis-label.name { color: #e6edf3; font-weight: 600; }
       .demo-note { margin-top: 24px; padding-top: 12px; border-top: 1px solid #30363d; color: #8b949e; font-size: 12px; line-height: 1.5; }
     </style>
   </head>
@@ -28,6 +31,7 @@
     <div id="app">
       <div id="stage" data-testid="stage">
         <div id="hint">Drag to rotate · Right-drag to pan · Scroll to zoom · Double-click to reset</div>
+        <div id="axis-labels" data-testid="axis-labels"></div>
       </div>
       <aside id="side">
         <h2>Scene</h2>
@@ -35,6 +39,13 @@
         <p class="scene-note" data-testid="scene-note">
           Scenes are the <code>.json</code> files in <code>web/fixtures/</code>.
         </p>
+
+        <h2>Scale</h2>
+        <label class="row" data-testid="fixed-scale-row">
+          <input type="checkbox" id="fixed-scale" data-testid="fixed-scale" />
+          Fixed scale (compare scenes)
+        </label>
+        <p class="scene-note" data-testid="scale-note" id="scale-note"></p>
 
         <h2>Colour by</h2>
         <select id="color-field" data-testid="color-field">
